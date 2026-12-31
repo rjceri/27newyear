@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#011C40">
+  <title>Malam Terakhir — by rjceri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div id="confettiLayer"></div>
+
+  <!-- OPENING -->
+  <section id="welcomePage" class="page active">
+    <nav class="welcome-nav">
+      <a class="logo" href="#">MALAM<span>TERAKHIR.</span></a>
+      <span class="developer">AN EXPERIENCE BY <b>rjceri</b></span>
+    </nav>
+
+    <main class="welcome-layout">
+      <div class="welcome-copy">
+        <div class="live-label"><span class="live-dot"></span> THE COUNTDOWN IS ON</div>
+        <p class="eyebrow">31 DECEMBER · THE LAST NIGHT</p>
+        <h1>Satu malam.<br>Banyak cerita.<br><em>Siap-siap!</em></h1>
+        <p class="welcome-desc">
+          Sebelum kalender ganti, ada beberapa tantangan yang
+          harus kamu lewati. Main, kumpulin poin, dan buka pesan
+          yang sudah disiapkan khusus buat kamu.
+        </p>
+
+        <form id="nameForm" class="name-form">
+          <label for="playerName">MASUKKAN NAMA PANGGILANMU</label>
+          <div class="name-input-wrap">
+            <input id="playerName" type="text" maxlength="22"
+              placeholder="Nama kamu..." autocomplete="given-name">
+            <button type="submit" aria-label="Masuk">↗</button>
+          </div>
+          <small>Isi nama dulu. Nanti namamu muncul di seluruh permainan.</small>
+        </form>
+      </div>
+
+      <div class="welcome-visual">
+        <div class="visual-ring ring-one"></div>
+        <div class="visual-ring ring-two"></div>
+        <div class="visual-core">
+          <span>23</span><i></i><span>59</span>
+        </div>
+        <div class="floating-tag tag-top">ONE NIGHT ONLY ✦</div>
+        <div class="floating-tag tag-bottom">2026 → 2027</div>
+        <span class="visual-star star-a">✦</span>
+        <span class="visual-star star-b">✧</span>
+        <span class="visual-star star-c">✦</span>
+      </div>
+    </main>
+
+    <footer class="welcome-footer">
+      <span>MAKE THIS NIGHT COUNT.</span>
+      <span>WEBSITE BY <b>rjceri</b> © 2026</span>
+    </footer>
+  </section>
+
+  <!-- HOME -->
+  <section id="homePage" class="page">
+    <header class="topbar">
+      <a class="logo" href="#" id="homeLogo">MALAM<span>TERAKHIR.</span></a>
+      <div class="topbar-right">
+        <button id="soundToggle" class="sound-button" title="Suara">♫ SUARA: OFF</button>
+        <span class="guest-label">PLAYER</span>
+        <span class="guest-name" id="guestName">PLAYER</span>
+        <button class="icon-button" id="editNameButton" title="Ganti nama">✎</button>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <section class="home-hero">
+        <div class="hero-text">
+          <div class="live-label"><span class="live-dot"></span> YOU'RE ON THE GUEST LIST</div>
+          <p class="hero-small">SELAMAT DATANG DI PESTA,</p>
+          <h2 id="homeGreeting">Halo, Player<span>.</span></h2>
+          <p class="hero-desc">
+            Malam ini punya misi kecil buat kamu.
+            Nggak perlu serius-serius, yang penting nikmati permainannya.
+          </p>
+          <button class="primary-button" id="startExploring">LIHAT MISI <span>↗</span></button>
+        </div>
+
+        <div class="hero-countdown">
+          <div class="countdown-caption">MENUJU TAHUN BARU</div>
+          <div class="countdown-numbers">
+            <div><strong id="cdHours">00</strong><small>JAM</small></div>
+            <i>:</i>
+            <div><strong id="cdMinutes">00</strong><small>MENIT</small></div>
+            <i>:</i>
+            <div><strong id="cdSeconds">00</strong><small>DETIK</small></div>
+          </div>
+          <div class="countdown-bottom">31.12.2026 — 23:59</div>
+        </div>
+      </section>
+
+      <section class="player-panel">
+        <div class="player-avatar" id="playerAvatar">P</div>
+        <div class="player-info">
+          <span class="panel-label">YOUR PARTY PROFILE</span>
+          <strong id="profileName">PLAYER</strong>
+          <small id="playerRank">NEWCOMER · LEVEL 01</small>
+        </div>
+        <div class="profile-stat"><strong id="totalPoints">0</strong><small>TOTAL POIN</small></div>
+        <div class="profile-stat"><strong id="gamesDone">0/3</strong><small>MISI SELESAI</small></div>
+        <div class="level-progress">
+          <div class="level-caption"><span>LEVEL PROGRESS</span><b id="levelPercent">0%</b></div>
+          <div class="progress-track"><div id="levelFill"></div></div>
+        </div>
+      </section>
+
+      <section class="progress-strip">
+        <div>
+          <span class="strip-label">PROGRES MALAM INI</span>
+          <strong id="progressLabel">0 dari 3 tantangan selesai</strong>
+        </div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+        <span id="progressPercent">0%</span>
+      </section>
+
+      <section class="challenge-section" id="challengeSection">
+        <div class="section-top">
+          <div>
+            <span class="section-kicker">01 / THE PARTY ACTIVITIES</span>
+            <h3>Pilih tantanganmu<span>.</span></h3>
+            <p>Tiga permainan. Tiga cara buat menguji kemampuanmu.</p>
+          </div>
+          <div class="section-side">3 GAMES · 1 SPECIAL NIGHT</div>
+        </div>
+
+        <div class="challenge-grid">
+          <article class="challenge-card">
+            <div class="card-top"><span>GAME 01</span><span class="card-status" id="status-reflex">LOCKED IN?</span></div>
+            <div class="card-art art-reflex">
+              <div class="pulse-circle"><span>!</span></div>
+              <span class="art-label">REACTION TEST</span>
+            </div>
+            <div class="card-info">
+              <span class="card-category">REFLEKS / 5 RONDE</span>
+              <h4>Jangan Kedip!</h4>
+              <p>Tunggu sinyalnya berubah. Jangan sampai jari kamu lebih cepat dari mata.</p>
+              <button class="play-button" data-game="reflex">MAIN SEKARANG <span>↗</span></button>
+            </div>
+          </article>
+
+          <article class="challenge-card">
+            <div class="card-top"><span>GAME 02</span><span class="card-status" id="status-star">LOCKED IN?</span></div>
+            <div class="card-art art-star">
+              <div class="big-star">✦</div><div class="small-star">✧</div>
+              <span class="art-label">CATCH THE LIGHT</span>
+            </div>
+            <div class="card-info">
+              <span class="card-category">KECEPATAN / 20 DETIK</span>
+              <h4>Kejar Bintang</h4>
+              <p>Tangkap bintang yang berpindah-pindah. Coba pecahkan skor terbaikmu.</p>
+              <button class="play-button" data-game="star">MAIN SEKARANG <span>↗</span></button>
+            </div>
+          </article>
+
+          <article class="challenge-card">
+            <div class="card-top"><span>GAME 03</span><span class="card-status" id="status-code">LOCKED IN?</span></div>
+            <div class="card-art art-code">
+              <div class="code-display"><span>?</span><span>?</span><span>?</span></div>
+              <span class="art-label">CRACK THE CODE</span>
+            </div>
+            <div class="card-info">
+              <span class="card-category">LOGIKA / 6 KESEMPATAN</span>
+              <h4>Kode Rahasia</h4>
+              <p>Petunjuk sudah ada. Sekarang tinggal cari kombinasi angka yang tepat.</p>
+              <button class="play-button" data-game="code">MAIN SEKARANG <span>↗</span></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="achievement-section">
+        <div class="section-top">
+          <div>
+            <span class="section-kicker">02 / YOUR COLLECTION</span>
+            <h3>Achievement<span>.</span></h3>
+            <p>Lencana kecil buat setiap pencapaianmu.</p>
+          </div>
+        </div>
+        <div class="achievement-grid">
+          <div class="achievement" id="ach-first"><span>✦</span><div><b>First Move</b><small>Selesaikan game pertama</small></div></div>
+          <div class="achievement" id="ach-all"><span>♛</span><div><b>Party Legend</b><small>Selesaikan semua game</small></div></div>
+          <div class="achievement" id="ach-score"><span>⚡</span><div><b>High Scorer</b><small>Kumpulkan 300 poin</small></div></div>
+        </div>
+      </section>
+
+      <section class="bottom-banner">
+        <div class="banner-symbol">✧</div>
+        <div class="banner-copy">
+          <span>ADA SESUATU BUAT KAMU</span>
+          <h3>Pesan kecil di penghujung tahun.</h3>
+          <p>Selesaikan semua tantangan untuk membuka pesan terakhir.</p>
+        </div>
+        <button id="openRewardButton" class="secondary-button">BUKA HADIAH ↗</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>MALAM TERAKHIR © 2026</span>
+      <span>DESIGNED & DEVELOPED BY <b>rjceri</b></span>
+    </footer>
+  </section>
+
+  <!-- GAME -->
+  <section id="gamePage" class="page">
+    <header class="topbar">
+      <a class="logo" href="#" id="gameLogo">MALAM<span>TERAKHIR.</span></a>
+      <button class="back-button" id="backHome">← KEMBALI KE BERANDA</button>
+    </header>
+    <main class="game-main">
+      <div class="game-heading">
+        <span class="section-kicker" id="gameCategory">PARTY CHALLENGE</span>
+        <h2 id="gameTitle">Jangan Kedip!</h2>
+        <p id="gameDescription"></p>
+      </div>
+      <div class="game-stats">
+        <div><small>PEMAIN</small><strong id="gamePlayer">PLAYER</strong></div>
+        <div><small>WAKTU</small><strong id="gameTime">—</strong></div>
+        <div><small>SKOR</small><strong id="gameScore">0</strong></div>
+      </div>
+      <div class="game-arena" id="gameArena"></div>
+      <p class="game-footnote">TAKE YOUR TIME. ENJOY THE GAME. ✦</p>
+    </main>
+  </section>
+
+  <!-- REWARD -->
+  <section id="rewardPage" class="page">
+    <header class="topbar">
+      <a class="logo" href="#" id="rewardLogo">MALAM<span>TERAKHIR.</span></a>
+      <button class="back-button" id="rewardBack">← KEMBALI</button>
+    </header>
+    <main class="reward-main">
+      <div class="reward-overline">✦ A LITTLE SOMETHING FOR YOU ✦</div>
+      <div class="reward-envelope">✉</div>
+      <span class="section-kicker" id="rewardType">PESAN SPESIAL</span>
+      <h2 id="rewardTitle">Buat kamu.</h2>
+      <p id="rewardSubtitle">Ada sedikit pesan sebelum tahun berganti.</p>
+      <article class="message-paper">
+        <div class="paper-top">UNTUK KAMU, <span id="paperName">PLAYER</span>.</div>
+        <p id="rewardMessage"></p>
+        <div class="paper-bottom">— rjceri / THE DEVELOPER</div>
+      </article>
+      <button class="primary-button" id="rewardDone">BALIK KE BERANDA <span>→</span></button>
+    </main>
+  </section>
+
+  <!-- RESULT POPUP -->
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-box">
+      <span class="result-icon">✦</span>
+      <span class="section-kicker">TANTANGAN SELESAI</span>
+      <h2 id="resultTitle">Mantap!</h2>
+      <p id="resultDescription"></p>
+      <div class="result-points"><strong id="resultPoints">0</strong><span>POIN</span></div>
+      <button class="primary-button" id="resultContinue">AMBIL HADIAH <span>→</span></button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
